@@ -31,7 +31,10 @@ const mockGroups = [
 const events = [
     { id: 1, title: 'Tech Fest 2026', date: 'Feb 15 • 10:00 AM', location: 'Main Auditorium', type: 'Technology' },
     { id: 2, title: 'Hackathon: CodeWar', date: 'Feb 18 • 09:00 AM', location: 'CS Block', type: 'Competition' },
-    { id: 3, title: 'Music Club Jam', date: 'Feb 20 • 04:30 PM', location: 'Ampitheatre', type: 'Cultural' },
+    { id: 3, title: 'Music Night', date: 'Feb 20 • 06:00 PM', location: 'Open Air Theatre', type: 'Cultural' },
+    { id: 4, title: 'Football Finals', date: 'Feb 22 • 04:00 PM', location: 'Central Ground', type: 'Sports' },
+    { id: 5, title: 'Startup Pitch', date: 'Feb 25 • 11:30 AM', location: 'Incubation Center', type: 'Business' },
+    { id: 6, title: 'Photography Workshop', date: 'Feb 28 • 02:00 PM', location: 'Seminar Hall', type: 'Art' },
 ];
 
 const features = [
@@ -92,7 +95,7 @@ export default function Home() {
     const [showGroupModal, setShowGroupModal] = useState(false);
     const [showGitHubModal, setShowGitHubModal] = useState(false);
     const [showAddFriendModal, setShowAddFriendModal] = useState(false);
-    const [showEventModal, setShowEventModal] = useState(false);
+    const [selectedEventName, setSelectedEventName] = useState<string | null>(null);
 
     const handleFeatureClick = (e: React.MouseEvent, feat: any) => {
         if (feat.isGitHub) {
@@ -242,12 +245,14 @@ export default function Home() {
                                     <div className={styles.eventInfo}>
                                         <h4>{event.title}</h4>
                                         <p>{event.location}</p>
-                                        <Badge size="sm" variant="default">{event.type}</Badge>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px' }}>
+                                            <Badge size="sm" variant="default">{event.type}</Badge>
+                                            <Button size="sm" variant="ghost" onClick={() => setSelectedEventName(event.title)}>Register →</Button>
+                                        </div>
                                     </div>
                                 </div>
                             ))}
                         </div>
-                        <Button fullWidth variant="primary" style={{ marginTop: '1rem' }} onClick={() => setShowEventModal(true)}>Register Now</Button>
                     </Card>
                 </aside>
             </div>
@@ -284,11 +289,13 @@ export default function Home() {
                 />
             )}
 
-            <EventRegistrationModal 
-                isOpen={showEventModal} 
-                onClose={() => setShowEventModal(false)}
-                eventName="Tech Fest 2026"
-            />
+            {selectedEventName && (
+                <EventRegistrationModal 
+                    isOpen={!!selectedEventName} 
+                    onClose={() => setSelectedEventName(null)}
+                    eventName={selectedEventName}
+                />
+            )}
         </main>
     );
 }
