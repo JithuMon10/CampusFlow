@@ -2,7 +2,6 @@
 
 **For the Frontend Team** | Last Updated: 2026-01-29
 
----
 
 ## 📋 Table of Contents
 
