@@ -168,11 +168,11 @@ export default function ResourceLendPage() {
                                 <p className={styles.itemDesc}>{item.description}</p>
                                 <div className={styles.ownerInfo}>
                                     <div className={styles.ownerAvatar}>
-                                        {item.ownerName.split(' ').map(n => n[0]).join('')}
+                                        {(item.owner || item.ownerName || 'U').split(' ').map((n: string) => n[0]).join('')}
                                     </div>
                                     <div>
-                                        <span className={styles.ownerName}>{item.ownerName}</span>
-                                        <span className={styles.ownerRep}>🏆 {item.ownerRep}</span>
+                                        <span className={styles.ownerName}>{item.owner || item.ownerName || 'Unknown User'}</span>
+                                        <span className={styles.ownerRep}>🏆 {item.reputation || item.ownerRep || 0}</span>
                                     </div>
                                 </div>
                                 <div className={styles.itemActions}>
