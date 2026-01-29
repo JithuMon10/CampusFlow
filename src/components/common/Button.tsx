@@ -9,6 +9,8 @@ interface ButtonProps {
     fullWidth?: boolean;
     onClick?: () => void;
     type?: 'button' | 'submit' | 'reset';
+    className?: string;
+    style?: React.CSSProperties;
 }
 
 export function Button({
@@ -20,13 +22,16 @@ export function Button({
     fullWidth = false,
     onClick,
     type = 'button',
+    className = '',
+    style,
 }: ButtonProps) {
     return (
         <button
             type={type}
-            className={`${styles.button} ${styles[variant]} ${styles[size]} ${fullWidth ? styles.fullWidth : ''}`}
+            className={`${styles.button} ${styles[variant]} ${styles[size]} ${fullWidth ? styles.fullWidth : ''} ${className}`}
             disabled={disabled || loading}
             onClick={onClick}
+            style={style}
         >
             {loading ? (
                 <span className={styles.spinner} />

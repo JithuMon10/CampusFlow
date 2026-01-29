@@ -1,72 +1,204 @@
-import styles from './page.module.css'
-import Link from 'next/link'
+'use client';
+
+import styles from './page.module.css';
+import Link from 'next/link';
+import { Card } from '@/components/common/Card';
+import { Badge } from '@/components/common/Badge';
+import { Button } from '@/components/common/Button';
+
+// Fake Data for Homepage
+const currentUser = {
+    name: 'Jithu Mon',
+    course: 'B.Tech CSE',
+    year: '3rd Year',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jithu',
+    reputation: 850,
+};
+
+const friends = [
+    { id: 1, name: 'Sanjay K', status: 'online', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sanjay' },
+    { id: 2, name: 'Megha L', status: 'offline', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Megha' },
+    { id: 3, name: 'Rahul P', status: 'studying', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Rahul' },
+    { id: 4, name: 'Anjali S', status: 'online', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Anjali' },
+];
+
+const events = [
+    { id: 1, title: 'Tech Fest 2026', date: 'Feb 15 • 10:00 AM', location: 'Main Auditorium', type: 'Technology' },
+    { id: 2, title: 'Hackathon: CodeWar', date: 'Feb 18 • 09:00 AM', location: 'CS Block', type: 'Competition' },
+    { id: 3, title: 'Music Club Jam', date: 'Feb 20 • 04:30 PM', location: 'Ampitheatre', type: 'Cultural' },
+];
+
+const features = [
+    {
+        id: 'campusflow',
+        title: 'Rooms & Labs',
+        icon: '🏢',
+        desc: 'Check live availability',
+        status: 'High Usage',
+        link: '/campusflow'
+    },
+    {
+        id: 'sharespace',
+        title: 'ShareSpace',
+        icon: '🤝',
+        desc: 'Borrow & Share items',
+        status: 'Active',
+        link: '/sharespace'
+    },
+    {
+        id: 'directory',
+        title: 'Directory',
+        icon: '👥',
+        desc: 'Find peers & skills',
+        status: 'New',
+        link: '/directory'
+    },
+    {
+        id: 'events',
+        title: 'Event Hub',
+        icon: '📅',
+        desc: 'What\'s happening',
+        status: '3 Live',
+        link: '#'
+    },
+];
 
 export default function Home() {
     return (
         <main className={styles.main}>
-            <div className={styles.hero}>
-                <div className={styles.logo}>
-                    <h1 className={styles.title}>🏫 CampusHub</h1>
-                    <p className={styles.tagline}>Your Campus, Simplified</p>
+            <div className={styles.header}>
+                <div className={styles.brand}>
+                    <h1 className={styles.title}>CampusFlow</h1>
+                    <p className={styles.subtitle}>College of Engineering Kaloopara</p>
                 </div>
 
-                <p className={styles.description}>
-                    One platform to find resources, connect with peers, collaborate on projects,
-                    and automate repetitive tasks.
-                </p>
-
-                <div className={styles.modules}>
-                    <Link href="/campusflow" className={`${styles.moduleCard} ${styles.campusflow}`}>
-                        <div className={styles.moduleIcon}>🏢</div>
-                        <h2>CampusFlow</h2>
-                        <p>Real-time resource availability</p>
-                        <span className={styles.status}>🚧 In Development</span>
-                    </Link>
-
-                    <Link href="/sharespace" className={`${styles.moduleCard} ${styles.sharespace}`}>
-                        <div className={styles.moduleIcon}>🤝</div>
-                        <h2>ShareSpace</h2>
-                        <p>Peer-to-peer coordination</p>
-                        <span className={styles.statusActive}>✅ Ready</span>
-                    </Link>
-
-                    <Link href="/taskstream" className={`${styles.moduleCard} ${styles.taskstream}`}>
-                        <div className={styles.moduleIcon}>✅</div>
-                        <h2>TaskStream</h2>
-                        <p>Project collaboration</p>
-                        <span className={styles.status}>📋 Planned</span>
-                    </Link>
-
-                    <Link href="/autoflow" className={`${styles.moduleCard} ${styles.autoflow}`}>
-                        <div className={styles.moduleIcon}>⚡</div>
-                        <h2>AutoFlow</h2>
-                        <p>Workflow automation</p>
-                        <span className={styles.status}>📋 Planned</span>
-                    </Link>
-
-                    <Link href="/directory" className={`${styles.moduleCard} ${styles.directory}`}>
-                        <div className={styles.moduleIcon}>👥</div>
-                        <h2>Directory</h2>
-                        <p>Find students & skills</p>
-                        <span className={styles.statusActive}>✅ New</span>
-                    </Link>
-                </div>
-
-                <div className={styles.impact}>
-                    <div className={styles.stat}>
-                        <div className={styles.statValue}>10-15</div>
-                        <div className={styles.statLabel}>Hours saved per week</div>
+                <div className={styles.profileCorner}>
+                    <div className={styles.profileInfo}>
+                        <span className={styles.userName}>{currentUser.name}</span>
+                        <span className={styles.userDetail}>{currentUser.course}</span>
                     </div>
-                    <div className={styles.stat}>
-                        <div className={styles.statValue}>40%</div>
-                        <div className={styles.statLabel}>Resource utilization</div>
-                    </div>
-                    <div className={styles.stat}>
-                        <div className={styles.statValue}>4</div>
-                        <div className={styles.statLabel}>Powerful modules</div>
-                    </div>
+                    <img src={currentUser.avatar} alt="Profile" className={styles.profileAvatar} />
                 </div>
             </div>
+
+            <div className={styles.dashboard}>
+                {/* Left Sidebar: Friends & Stats */}
+                <aside className={styles.leftPanel}>
+                    <Card variant="glass" className={styles.profileCard}>
+                        <div className={styles.reputationBox}>
+                            <span className={styles.repLabel}>Reputation Score</span>
+                            <span className={styles.repScore}>🏆 {currentUser.reputation}</span>
+                        </div>
+                        <div className={styles.quickStats}>
+                            <div className={styles.stat}>
+                                <span className={styles.statVal}>12</span>
+                                <span className={styles.statLbl}>Projects</span>
+                            </div>
+                            <div className={styles.stat}>
+                                <span className={styles.statVal}>45</span>
+                                <span className={styles.statLbl}>Shared</span>
+                            </div>
+                            <div className={styles.stat}>
+                                <span className={styles.statVal}>8</span>
+                                <span className={styles.statLbl}>Rides</span>
+                            </div>
+                        </div>
+                    </Card>
+
+                    <Card variant="default" className={styles.friendsCard}>
+                        <div className={styles.cardHeader}>
+                            <h3>Friends</h3>
+                            <Button size="sm" variant="ghost">Add +</Button>
+                        </div>
+                        <div className={styles.friendsList}>
+                            {friends.map(friend => (
+                                <div key={friend.id} className={styles.friendRow}>
+                                    <div className={styles.friendInfo}>
+                                        <img src={friend.avatar} alt={friend.name} className={styles.friendImg} />
+                                        <span>{friend.name}</span>
+                                    </div>
+                                    <span className={`${styles.statusDot} ${styles[friend.status]}`}></span>
+                                </div>
+                            ))}
+                        </div>
+                    </Card>
+                </aside>
+
+                {/* Center: Featured & Feed */}
+                <section className={styles.centerContent}>
+                    <div className={styles.welcomeBanner}>
+                        <h2>Good Afternoon, {currentUser.name.split(' ')[0]}! 👋</h2>
+                        <p>Here's what's happening on campus today.</p>
+                    </div>
+
+                    <h3 className={styles.sectionTitle}>Featured Modules</h3>
+                    <div className={styles.moduleGrid}>
+                        {features.map(feat => (
+                            <Link href={feat.link} key={feat.id} className={styles.noDecor}>
+                                <Card variant="elevated" hoverable className={styles.moduleCard}>
+                                    <div className={styles.moduleIcon}>{feat.icon}</div>
+                                    <div>
+                                        <h4>{feat.title}</h4>
+                                        <p>{feat.desc}</p>
+                                    </div>
+                                    <Badge size="sm" variant="primary" className={styles.modBadge}>{feat.status}</Badge>
+                                </Card>
+                            </Link>
+                        ))}
+                    </div>
+
+                    <h3 className={styles.sectionTitle}>Ongoing Activities</h3>
+                    <div className={styles.activityFeed}>
+                        <Card variant="glass" className={styles.feedItem}>
+                            <div className={styles.feedIcon}>📢</div>
+                            <div className={styles.feedContent}>
+                                <h4>Library Update</h4>
+                                <p>New arrivals in the reference section. Check them out!</p>
+                                <span className={styles.time}>10 mins ago</span>
+                            </div>
+                        </Card>
+                        <Card variant="glass" className={styles.feedItem}>
+                            <div className={styles.feedIcon}>🚗</div>
+                            <div className={styles.feedContent}>
+                                <h4>RidePool Alert</h4>
+                                <p>3 students are looking for a ride to Thiruvalla this evening.</p>
+                                <span className={styles.time}>1 hour ago</span>
+                            </div>
+                        </Card>
+                    </div>
+                </section>
+
+                {/* Right Sidebar: Events */}
+                <aside className={styles.rightPanel}>
+                    <Card variant="default" className={styles.eventsCard}>
+                        <div className={styles.cardHeader}>
+                            <h3>Upcoming Events</h3>
+                            <Link href="#" className={styles.viewAll}>View All</Link>
+                        </div>
+                        <div className={styles.eventList}>
+                            {events.map(event => (
+                                <div key={event.id} className={styles.eventItem}>
+                                    <div className={styles.dateBox}>
+                                        <span className={styles.dateDay}>{event.date.split(' ')[1]}</span>
+                                        <span className={styles.dateMonth}>{event.date.split(' ')[0]}</span>
+                                    </div>
+                                    <div className={styles.eventInfo}>
+                                        <h4>{event.title}</h4>
+                                        <p>{event.location}</p>
+                                        <Badge size="sm" variant="default">{event.type}</Badge>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <Button fullWidth variant="primary" style={{ marginTop: '1rem' }}>Register Now</Button>
+                    </Card>
+
+                    <Card variant="glass" className={styles.announcementCard}>
+                        <h3>📢 Exam Notification</h3>
+                        <p>S6 Series exams postponed to next Monday.</p>
+                    </Card>
+                </aside>
+            </div>
         </main>
-    )
+    );
 }
