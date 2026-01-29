@@ -61,9 +61,34 @@ const features = [
         status: '3 Live',
         link: '#'
     },
+    {
+        id: 'taskstream',
+        title: 'TaskStream',
+        icon: '✅',
+        desc: 'Project management',
+        status: 'GitHub Sync',
+        link: '#', // We will intercept this
+        isGitHub: true
+    },
 ];
 
+import { ChatModal } from '@/components/modules/Friends/ChatModal';
+import { GroupModal } from '@/components/modules/Friends/GroupModal';
+import { GitHubModal } from '@/components/modules/TaskStream/GitHubModal';
+import { useState } from 'react';
+
 export default function Home() {
+    const [activeChat, setActiveChat] = useState<string | null>(null);
+    const [showGroupModal, setShowGroupModal] = useState(false);
+    const [showGitHubModal, setShowGitHubModal] = useState(false);
+
+    const handleFeatureClick = (e: React.MouseEvent, feat: any) => {
+        if (feat.isGitHub) {
+            e.preventDefault();
+            setShowGitHubModal(true);
+        }
+    };
+
     return (
         <main className={styles.main}>
             <div className={styles.header}>
@@ -108,11 +133,14 @@ export default function Home() {
                     <Card variant="default" className={styles.friendsCard}>
                         <div className={styles.cardHeader}>
                             <h3>Friends</h3>
-                            <Button size="sm" variant="ghost" onClick={() => alert('Friend request sent!')}>Add +</Button>
+                            <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                <Button size="sm" variant="ghost" onClick={() => setShowGroupModal(true)} title="Create Group">👥 +</Button>
+                                <Button size="sm" variant="ghost" onClick={() => alert('Add Friend request sent!')}>Add +</Button>
+                            </div>
                         </div>
                         <div className={styles.friendsList}>
                             {friends.map(friend => (
-                                <div key={friend.id} className={styles.friendRow}>
+                                <div key={friend.id} className={styles.friendRow} onClick={() => setActiveChat(friend.name)} style={{ cursor: 'pointer' }}>
                                     <div className={styles.friendInfo}>
                                         <img src={friend.avatar} alt={friend.name} className={styles.friendImg} />
                                         <span>{friend.name}</span>
@@ -134,7 +162,7 @@ export default function Home() {
                     <h3 className={styles.sectionTitle}>Featured Modules</h3>
                     <div className={styles.moduleGrid}>
                         {features.map(feat => (
-                            <Link href={feat.link} key={feat.id} className={styles.noDecor}>
+                            <Link href={feat.link} key={feat.id} className={styles.noDecor} onClick={(e) => handleFeatureClick(e, feat)}>
                                 <Card variant="elevated" hoverable className={styles.moduleCard}>
                                     <div className={styles.moduleIcon}>{feat.icon}</div>
                                     <div>
@@ -173,7 +201,7 @@ export default function Home() {
                     <Card variant="default" className={styles.eventsCard}>
                         <div className={styles.cardHeader}>
                             <h3>Upcoming Events</h3>
-                            <Link href="#" className={styles.viewAll}>View All</Link>
+                            <Link href="#" className={styles.viewAll} onClick={(e) => { e.preventDefault(); alert('Viewing all events...'); }}>View All</Link>
                         </div>
                         <div className={styles.eventList}>
                             {events.map(event => (
@@ -190,10 +218,29 @@ export default function Home() {
                                 </div>
                             ))}
                         </div>
-                        <Button fullWidth variant="primary" style={{ marginTop: '1rem' }} onClick={() => alert('Registration successful! Check your email for details.')}>Register Now</Button>
+                        <Button fullWidth variant="primary" style={{ marginTop: '1rem' }} onClick={() => alert('Registration for Tech Fest 2026 successful! Ticket sent to email.')}>Register Now</Button>
                     </Card>
                 </aside>
             </div>
+
+            {/* Modals */}
+            {activeChat && (
+                <ChatModal
+                    isOpen={!!activeChat}
+                    onClose={() => setActiveChat(null)}
+                    friendName={activeChat}
+                />
+            )}
+
+            <GroupModal
+                isOpen={showGroupModal}
+                onClose={() => setShowGroupModal(false)}
+            />
+
+            <GitHubModal
+                isOpen={showGitHubModal}
+                onClose={() => setShowGitHubModal(false)}
+            />
         </main>
     );
 }
