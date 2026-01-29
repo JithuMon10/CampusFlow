@@ -1,0 +1,52 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    text-align: center;
+}
+
+.iconWrapper {
+    font-size: 3rem;
+    margin-bottom: var(--space-2);
+}
+
+.desc {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-4);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+}
+
+.success {
+    text-align: center;
+    padding: var(--space-4);
+}
+
+.checkIcon {
+    font-size: 3rem;
+    margin-bottom: var(--space-4);
+}
+
+.success h3 {
+    margin-bottom: var(--space-2);
+    color: var(--success);
+}
+
+.taskList {
+    background: var(--bg-tertiary);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    margin: var(--space-6) 0;
+    text-align: left;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
