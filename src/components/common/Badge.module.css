@@ -1,0 +1,69 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-weight: var(--font-medium);
+    white-space: nowrap;
+}
+
+/* Sizes */
+.sm {
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+}
+
+.md {
+    font-size: var(--text-sm);
+}
+
+.lg {
+    font-size: var(--text-base);
+    padding: var(--space-2) var(--space-4);
+}
+
+/* Variants */
+.default {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.primary {
+    background: var(--primary-500);
+    color: white;
+}
+
+.success {
+    background: var(--success);
+    color: white;
+}
+
+.warning {
+    background: var(--warning);
+    color: white;
+}
+
+.error {
+    background: var(--error);
+    color: white;
+}
+
+/* Traffic Light Status */
+.available {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--status-available);
+    border: 1px solid var(--status-available);
+}
+
+.partial {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--status-partial);
+    border: 1px solid var(--status-partial);
+}
+
+.occupied {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--status-occupied);
+    border: 1px solid var(--status-occupied);
+}
