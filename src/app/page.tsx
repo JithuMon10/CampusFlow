@@ -8,10 +8,10 @@ import { Button } from '@/components/common/Button';
 
 // Fake Data for Homepage
 const currentUser = {
-    name: 'Jithu Mon',
+    name: 'Jithendra',
     course: 'B.Tech CSE',
     year: '3rd Year',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jithu',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jithendra',
     reputation: 850,
 };
 
@@ -20,6 +20,12 @@ const friends = [
     { id: 2, name: 'Megha L', status: 'offline', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Megha' },
     { id: 3, name: 'Rahul P', status: 'studying', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Rahul' },
     { id: 4, name: 'Anjali S', status: 'online', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Anjali' },
+];
+
+const mockGroups = [
+  { id: 1, name: 'Exam Study Group', members: 4, active: true },
+  { id: 2, name: 'Project Alpha', members: 3, active: false },
+  { id: 3, name: 'CodeWar Team', members: 5, active: true },
 ];
 
 const events = [
@@ -75,12 +81,16 @@ const features = [
 import { ChatModal } from '@/components/modules/Friends/ChatModal';
 import { GroupModal } from '@/components/modules/Friends/GroupModal';
 import { GitHubModal } from '@/components/modules/TaskStream/GitHubModal';
+import { AddFriendModal } from '@/components/modules/Friends/AddFriendModal';
+import { GroupChatModal } from '@/components/modules/Friends/GroupChatModal';
 import { useState } from 'react';
 
 export default function Home() {
     const [activeChat, setActiveChat] = useState<string | null>(null);
+    const [activeGroup, setActiveGroup] = useState<any | null>(null);
     const [showGroupModal, setShowGroupModal] = useState(false);
     const [showGitHubModal, setShowGitHubModal] = useState(false);
+    const [showAddFriendModal, setShowAddFriendModal] = useState(false);
 
     const handleFeatureClick = (e: React.MouseEvent, feat: any) => {
         if (feat.isGitHub) {
@@ -130,12 +140,29 @@ export default function Home() {
                         </div>
                     </Card>
 
+                    <Card variant="glass" className={styles.friendsCard}>
+                        <div className={styles.cardHeader}>
+                            <h3>Your Groups</h3>
+                        </div>
+                        <div className={styles.friendsList}>
+                            {mockGroups.map(group => (
+                                <div key={group.id} className={styles.friendRow} onClick={() => setActiveGroup(group)}>
+                                    <div className={styles.friendInfo}>
+                                        <div className={styles.friendImg} style={{ background: 'var(--primary-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>👥</div>
+                                        <span>{group.name}</span>
+                                    </div>
+                                    {group.active && <span className={`${styles.statusDot} ${styles.online}`}></span>}
+                                </div>
+                            ))}
+                        </div>
+                    </Card>
+
                     <Card variant="default" className={styles.friendsCard}>
                         <div className={styles.cardHeader}>
                             <h3>Friends</h3>
                             <div style={{ display: 'flex', gap: '0.5rem' }}>
                                 <Button size="sm" variant="ghost" onClick={() => setShowGroupModal(true)} title="Create Group">👥 +</Button>
-                                <Button size="sm" variant="ghost" onClick={() => alert('Add Friend request sent!')}>Add +</Button>
+                                <Button size="sm" variant="ghost" onClick={() => setShowAddFriendModal(true)}>Add +</Button>
                             </div>
                         </div>
                         <div className={styles.friendsList}>
@@ -155,7 +182,7 @@ export default function Home() {
                 {/* Center: Featured & Feed */}
                 <section className={styles.centerContent}>
                     <div className={styles.welcomeBanner}>
-                        <h2>Good Afternoon, {currentUser.name.split(' ')[0]}! 👋</h2>
+                        <h2>Good Afternoon! ☀️</h2>
                         <p>Here's what's happening on campus today.</p>
                     </div>
 
@@ -241,6 +268,19 @@ export default function Home() {
                 isOpen={showGitHubModal}
                 onClose={() => setShowGitHubModal(false)}
             />
+
+            <AddFriendModal
+                isOpen={showAddFriendModal}
+                onClose={() => setShowAddFriendModal(false)}
+            />
+
+            {activeGroup && (
+                <GroupChatModal
+                    isOpen={!!activeGroup}
+                    onClose={() => setActiveGroup(null)}
+                    groupName={activeGroup.name}
+                />
+            )}
         </main>
     );
 }

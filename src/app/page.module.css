@@ -175,6 +175,18 @@
     justify-content: space-between;
     padding: var(--space-2) 0;
     border-bottom: 1px solid var(--border-color-light);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+    z-index: 5;
+}
+
+.friendRow:hover {
+    background-color: var(--bg-hover);
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    margin: 0 calc(var(--space-2) * -1);
+    border-radius: var(--radius-md);
 }
 
 .friendRow:last-child {
@@ -260,6 +272,13 @@
     min-height: 160px;
     position: relative;
     border: 1px solid var(--border-color-light);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moduleCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
 
 .moduleIcon {

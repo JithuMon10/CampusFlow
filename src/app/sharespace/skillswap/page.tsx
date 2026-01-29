@@ -6,6 +6,7 @@ import { Card } from '@/components/common/Card';
 import { Badge } from '@/components/common/Badge';
 import { Button } from '@/components/common/Button';
 import { Input } from '@/components/common/Input';
+import { BookingModal } from '@/components/modules/ShareSpace/BookingModal';
 import styles from './page.module.css';
 
 // Mock data - will be replaced with API calls
@@ -21,6 +22,8 @@ export default function SkillSwapPage() {
     const [selectedCategory, setSelectedCategory] = useState('All');
     const [selectedLevel, setSelectedLevel] = useState('All Levels');
     const [selectedType, setSelectedType] = useState<'all' | 'teach' | 'learn'>('all');
+
+    const [selectedSkill, setSelectedSkill] = useState<any>(null); // Added new state for selected skill
 
     useEffect(() => {
         const fetchSkills = async () => {
@@ -132,7 +135,7 @@ export default function SkillSwapPage() {
             </div>
 
             <div className={styles.grid}>
-                {filteredSkills.map((skill) => (
+                {filteredSkills.map((skill: any) => (
                     <Card key={skill.id} variant="glass" hoverable>
                         <div className={styles.skillCard}>
                             <div className={styles.skillHeader}>
@@ -184,7 +187,7 @@ export default function SkillSwapPage() {
                             </div>
 
                             <div className={styles.skillActions}>
-                                <Button variant="primary" size="sm" fullWidth>
+                                <Button variant="primary" size="sm" fullWidth onClick={() => setSelectedSkill(skill)}>
                                     {skill.type === 'teach' ? 'Book Session' : 'Offer to Help'}
                                 </Button>
                                 <Link href={`/sharespace/skillswap/${skill.id}`}>
@@ -204,6 +207,14 @@ export default function SkillSwapPage() {
                     <h3>No skills found</h3>
                     <p>Try adjusting your filters or search query</p>
                 </div>
+            )}
+
+            {selectedSkill && (
+                <BookingModal
+                    isOpen={!!selectedSkill}
+                    onClose={() => setSelectedSkill(null)}
+                    title={selectedSkill.title}
+                />
             )}
         </div>
     );
