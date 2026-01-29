@@ -101,7 +101,7 @@ export default function CampusFlowPage() {
                                     <Button size="sm" fullWidth variant="primary">
                                         Reserve
                                     </Button>
-                                    <Button size="sm" fullWidth variant="secondary">
+                                    <Button size="sm" fullWidth variant="secondary" onClick={() => alert('Opening resource details...')}>
                                         Details
                                     </Button>
                                 </div>

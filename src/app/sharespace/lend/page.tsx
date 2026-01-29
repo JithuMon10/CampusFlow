@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Card } from '@/components/common/Card';
 import { Badge } from '@/components/common/Badge';
@@ -74,13 +74,24 @@ const mockItems = [
 const categories = ['All', 'Textbooks', 'Electronics', 'Sports', 'Daily Life', 'Other'];
 
 export default function ResourceLendPage() {
-    const [items] = useState(mockItems);
+    const [items, setItems] = useState([]);
+    const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All');
 
-    const filteredItems = items.filter((item) => {
-        const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.description.toLowerCase().includes(searchQuery.toLowerCase());
+    useEffect(() => {
+        fetch('/api/sharespace/items')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) setItems(data.data);
+            })
+            .finally(() => setLoading(false));
+    }, []);
+
+    const filteredItems = items.filter((item: any) => {
+        const matchesSearch = item.namename ? item.name.toLowerCase().includes(searchQuery.toLowerCase()) :
+            item.title ? item.title.toLowerCase().includes(searchQuery.toLowerCase()) : false;
+        // Handling mismatch in mock data key names (name vs title) - API uses 'title' based on earlier step
         const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
         return matchesSearch && matchesCategory;
     });
@@ -153,7 +164,7 @@ export default function ResourceLendPage() {
                                         {item.condition.charAt(0).toUpperCase() + item.condition.slice(1)}
                                     </Badge>
                                 </div>
-                                <h3 className={styles.itemName}>{item.name}</h3>
+                                <h3 className={styles.itemName}>{item.title || item.name}</h3>
                                 <p className={styles.itemDesc}>{item.description}</p>
                                 <div className={styles.ownerInfo}>
                                     <div className={styles.ownerAvatar}>

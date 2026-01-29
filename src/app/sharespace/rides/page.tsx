@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Card } from '@/components/common/Card';
 import { Badge } from '@/components/common/Badge';
@@ -59,7 +59,17 @@ const mockRides = [
 ];
 
 export default function RidePoolPage() {
-    const [rides] = useState(mockRides);
+    const [rides, setRides] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetch('/api/sharespace/rides')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) setRides(data.data);
+            })
+            .finally(() => setLoading(false));
+    }, []);
 
     const formatDate = (dateStr: string) => {
         const date = new Date(dateStr);
@@ -103,8 +113,8 @@ export default function RidePoolPage() {
             </header>
 
             <div className={styles.grid}>
-                {rides.map((ride) => {
-                    const costPerPerson = Math.round(ride.totalCost / (ride.passengers + 1));
+                {rides.map((ride: any) => {
+                    const costPerPerson = Math.round(ride.cost / (ride.seats + 1));
                     return (
                         <Card key={ride.id} variant="glass" hoverable>
                             <div className={styles.rideCard}>
@@ -122,16 +132,12 @@ export default function RidePoolPage() {
 
                                 <div className={styles.rideDetails}>
                                     <div className={styles.detailItem}>
-                                        <span>📅</span>
-                                        <span>{formatDate(ride.departureTime)}</span>
-                                    </div>
-                                    <div className={styles.detailItem}>
                                         <span>🕐</span>
-                                        <span>{formatTime(ride.departureTime)}</span>
+                                        <span>{ride.time}</span>
                                     </div>
                                     <div className={styles.detailItem}>
                                         <span>💺</span>
-                                        <span>{ride.availableSeats} seats left</span>
+                                        <span>{ride.seats} seats available</span>
                                     </div>
                                 </div>
 
@@ -141,19 +147,19 @@ export default function RidePoolPage() {
                                         <span className={styles.costValue}>₹{costPerPerson}</span>
                                     </div>
                                     <div className={styles.savingsTag}>
-                                        Save ₹{ride.totalCost - costPerPerson} vs solo
+                                        Save vs solo
                                     </div>
                                 </div>
 
                                 <div className={styles.driverInfo}>
                                     <div className={styles.driverAvatar}>
-                                        {ride.driverName.split(' ').map(n => n[0]).join('')}
+                                        {ride.driver.split(' ').map((n: string) => n[0]).join('')}
                                     </div>
                                     <div className={styles.driverDetails}>
-                                        <span className={styles.driverName}>{ride.driverName}</span>
+                                        <span className={styles.driverName}>{ride.driver}</span>
                                         <div className={styles.driverMeta}>
-                                            <Badge variant="success">✓ Verified</Badge>
-                                            <span className={styles.driverRep}>🏆 {ride.driverRep}</span>
+                                            {ride.verified && <Badge variant="success">✓ Verified</Badge>}
+                                            {ride.vehicle && <span className={styles.driverRep}>{ride.vehicle}</span>}
                                         </div>
                                     </div>
                                 </div>

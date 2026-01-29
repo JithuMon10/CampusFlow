@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Card } from '@/components/common/Card';
 import { Badge } from '@/components/common/Badge';
@@ -9,106 +9,46 @@ import { Input } from '@/components/common/Input';
 import styles from './page.module.css';
 
 // Mock data - will be replaced with API calls
-const mockSkills = [
-    {
-        id: 1,
-        title: 'Python Programming',
-        category: 'Programming',
-        type: 'teach',
-        level: 'advanced',
-        credits: 2,
-        rating: 4.8,
-        userName: 'Sarah Johnson',
-        userReputation: 580,
-        description: 'Data structures, algorithms, and machine learning basics.',
-        availability: ['Mon 4-6 PM', 'Wed 3-5 PM'],
-    },
-    {
-        id: 2,
-        title: 'Organic Chemistry',
-        category: 'Science',
-        type: 'teach',
-        level: 'intermediate',
-        credits: 2,
-        rating: 4.5,
-        userName: 'Mike Chen',
-        userReputation: 420,
-        description: 'Help with reactions, mechanisms, and lab techniques.',
-        availability: ['Tue 5-7 PM', 'Thu 4-6 PM'],
-    },
-    {
-        id: 3,
-        title: 'Spanish Conversation',
-        category: 'Languages',
-        type: 'teach',
-        level: 'beginner',
-        credits: 1,
-        rating: 4.9,
-        userName: 'Lisa Garcia',
-        userReputation: 650,
-        description: 'Native speaker offering conversational practice sessions.',
-        availability: ['Mon-Fri 6-8 PM'],
-    },
-    {
-        id: 4,
-        title: 'Calculus II',
-        category: 'Mathematics',
-        type: 'learn',
-        level: 'intermediate',
-        credits: 2,
-        rating: 0,
-        userName: 'John Smith',
-        userReputation: 310,
-        description: 'Need help with integration techniques and series.',
-        availability: ['Flexible'],
-    },
-    {
-        id: 5,
-        title: 'UI/UX Design',
-        category: 'Design',
-        type: 'teach',
-        level: 'intermediate',
-        credits: 2,
-        rating: 4.7,
-        userName: 'Emma Wilson',
-        userReputation: 490,
-        description: 'Figma, prototyping, and design principles.',
-        availability: ['Sat 10 AM-12 PM', 'Sun 2-4 PM'],
-    },
-    {
-        id: 6,
-        title: 'Guitar Basics',
-        category: 'Music',
-        type: 'teach',
-        level: 'beginner',
-        credits: 1,
-        rating: 4.6,
-        userName: 'Alex Davis',
-        userReputation: 380,
-        description: 'Learn chords, strumming patterns, and basic songs.',
-        availability: ['Wed 7-9 PM', 'Sat 3-5 PM'],
-    },
-];
+// Mock data removed - fetching from API
 
 const categories = ['All', 'Programming', 'Science', 'Languages', 'Mathematics', 'Design', 'Music'];
 const levels = ['All Levels', 'Beginner', 'Intermediate', 'Advanced'];
 
 export default function SkillSwapPage() {
-    const [skills] = useState(mockSkills);
+    const [skills, setSkills] = useState([]);
+    const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All');
     const [selectedLevel, setSelectedLevel] = useState('All Levels');
     const [selectedType, setSelectedType] = useState<'all' | 'teach' | 'learn'>('all');
 
-    const filteredSkills = skills.filter((skill) => {
+    useEffect(() => {
+        const fetchSkills = async () => {
+            try {
+                const res = await fetch(`/api/sharespace/skills?type=${selectedType}&category=${selectedCategory}`);
+                const data = await res.json();
+                if (data.success) {
+                    setSkills(data.data);
+                }
+            } catch (error) {
+                console.error('Failed to fetch skills', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchSkills();
+    }, [selectedType, selectedCategory]);
+
+    const filteredSkills = skills.filter((skill: any) => {
         const matchesSearch = skill.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             skill.description.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesCategory = selectedCategory === 'All' || skill.category === selectedCategory;
         const matchesLevel = selectedLevel === 'All Levels' ||
             skill.level === selectedLevel.toLowerCase();
-        const matchesType = selectedType === 'all' || skill.type === selectedType;
-        return matchesSearch && matchesCategory && matchesLevel && matchesType;
+        return matchesSearch && matchesLevel;
     });
+
+    if (loading) return <div style={{ display: 'flex', justifyContent: 'center', padding: '4rem' }}><span className={styles.spinner} /></div>;
 
     return (
         <div className="container">

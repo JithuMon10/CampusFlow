@@ -108,7 +108,7 @@ export default function Home() {
                     <Card variant="default" className={styles.friendsCard}>
                         <div className={styles.cardHeader}>
                             <h3>Friends</h3>
-                            <Button size="sm" variant="ghost">Add +</Button>
+                            <Button size="sm" variant="ghost" onClick={() => alert('Friend request sent!')}>Add +</Button>
                         </div>
                         <div className={styles.friendsList}>
                             {friends.map(friend => (
@@ -190,12 +190,7 @@ export default function Home() {
                                 </div>
                             ))}
                         </div>
-                        <Button fullWidth variant="primary" style={{ marginTop: '1rem' }}>Register Now</Button>
-                    </Card>
-
-                    <Card variant="glass" className={styles.announcementCard}>
-                        <h3>📢 Exam Notification</h3>
-                        <p>S6 Series exams postponed to next Monday.</p>
+                        <Button fullWidth variant="primary" style={{ marginTop: '1rem' }} onClick={() => alert('Registration successful! Check your email for details.')}>Register Now</Button>
                     </Card>
                 </aside>
             </div>
