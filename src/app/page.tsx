@@ -83,6 +83,7 @@ import { GroupModal } from '@/components/modules/Friends/GroupModal';
 import { GitHubModal } from '@/components/modules/TaskStream/GitHubModal';
 import { AddFriendModal } from '@/components/modules/Friends/AddFriendModal';
 import { GroupChatModal } from '@/components/modules/Friends/GroupChatModal';
+import { EventRegistrationModal } from '@/components/modules/Events/EventRegistrationModal';
 import { useState } from 'react';
 
 export default function Home() {
@@ -91,6 +92,7 @@ export default function Home() {
     const [showGroupModal, setShowGroupModal] = useState(false);
     const [showGitHubModal, setShowGitHubModal] = useState(false);
     const [showAddFriendModal, setShowAddFriendModal] = useState(false);
+    const [showEventModal, setShowEventModal] = useState(false);
 
     const handleFeatureClick = (e: React.MouseEvent, feat: any) => {
         if (feat.isGitHub) {
@@ -245,7 +247,7 @@ export default function Home() {
                                 </div>
                             ))}
                         </div>
-                        <Button fullWidth variant="primary" style={{ marginTop: '1rem' }} onClick={() => alert('Registration for Tech Fest 2026 successful! Ticket sent to email.')}>Register Now</Button>
+                        <Button fullWidth variant="primary" style={{ marginTop: '1rem' }} onClick={() => setShowEventModal(true)}>Register Now</Button>
                     </Card>
                 </aside>
             </div>
@@ -281,6 +283,12 @@ export default function Home() {
                     groupName={activeGroup.name}
                 />
             )}
+
+            <EventRegistrationModal 
+                isOpen={showEventModal} 
+                onClose={() => setShowEventModal(false)}
+                eventName="Tech Fest 2026"
+            />
         </main>
     );
 }
