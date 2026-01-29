@@ -140,6 +140,10 @@
     background: linear-gradient(90deg, #8b5cf6, #7c3aed);
 }
 
+.directory:hover::before {
+    background: linear-gradient(90deg, #ec4899, #db2777);
+}
+
 /* ========== Impact Stats ========== */
 .impact {
     display: grid;
