@@ -43,6 +43,13 @@ export default function Home() {
                         <p>Workflow automation</p>
                         <span className={styles.status}>📋 Planned</span>
                     </Link>
+
+                    <Link href="/directory" className={`${styles.moduleCard} ${styles.directory}`}>
+                        <div className={styles.moduleIcon}>👥</div>
+                        <h2>Directory</h2>
+                        <p>Find students & skills</p>
+                        <span className={styles.statusActive}>✅ New</span>
+                    </Link>
                 </div>
 
                 <div className={styles.impact}>

@@ -1,3 +1,5 @@
+'use client';
+
 import styles from './campusflow.module.css'
 import { Card } from '@/components/common/Card'
 import { Badge } from '@/components/common/Badge'
