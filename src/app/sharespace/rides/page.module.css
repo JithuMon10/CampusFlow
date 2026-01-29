@@ -1,0 +1,198 @@
+.header {
+    margin-bottom: var(--space-8);
+}
+
+.headerTop {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+    .headerTop {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.title {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    margin-bottom: var(--space-1);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+}
+
+.statsRow {
+    display: flex;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.statIcon {
+    font-size: var(--text-xl);
+}
+
+.statValue {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--warning);
+}
+
+.statLabel {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--space-6);
+}
+
+.rideCard {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.rideRoute {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.routePoint {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.routeDot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.routeText {
+    font-weight: var(--font-medium);
+}
+
+.routeLine {
+    width: 2px;
+    height: 20px;
+    background: var(--border-color);
+    margin-left: 5px;
+}
+
+.rideDetails {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.detailItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+.costSection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.costBreakdown {
+    display: flex;
+    flex-direction: column;
+}
+
+.costLabel {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.costValue {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--warning);
+}
+
+.savingsTag {
+    font-size: var(--text-xs);
+    color: var(--success);
+    padding: var(--space-1) var(--space-2);
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: var(--radius-sm);
+}
+
+.driverInfo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-color-light);
+}
+
+.driverAvatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: white;
+}
+
+.driverDetails {
+    flex: 1;
+}
+
+.driverName {
+    display: block;
+    font-weight: var(--font-medium);
+    margin-bottom: var(--space-1);
+}
+
+.driverMeta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.driverRep {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.rideActions {
+    margin-top: var(--space-2);
+}

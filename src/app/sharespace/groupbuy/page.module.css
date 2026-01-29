@@ -1,0 +1,136 @@
+.header {
+    margin-bottom: var(--space-8);
+}
+
+.headerTop {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+    .headerTop {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.title {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    margin-bottom: var(--space-1);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-6);
+}
+
+.gbCard {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.gbHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer {
+    font-size: var(--text-sm);
+    color: var(--warning);
+    font-weight: var(--font-medium);
+}
+
+.gbTitle {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+}
+
+.gbDesc {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.progressSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.progressInfo {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.goalMet {
+    color: var(--success);
+    font-weight: var(--font-medium);
+}
+
+.progressBar {
+    height: 8px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+}
+
+.savingsSection {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-3);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.savingsItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.savingsLabel {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.savingsValue {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--info);
+}
+
+.organizer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+.orgLabel {
+    color: var(--text-muted);
+}
+
+.orgName {
+    font-weight: var(--font-medium);
+}

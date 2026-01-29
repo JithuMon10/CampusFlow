@@ -27,7 +27,7 @@ export default function Home() {
                         <div className={styles.moduleIcon}>🤝</div>
                         <h2>ShareSpace</h2>
                         <p>Peer-to-peer coordination</p>
-                        <span className={styles.status}>📋 Planned</span>
+                        <span className={styles.statusActive}>✅ Ready</span>
                     </Link>
 
                     <Link href="/taskstream" className={`${styles.moduleCard} ${styles.taskstream}`}>
